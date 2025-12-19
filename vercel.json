@@ -6,7 +6,8 @@
       "use": "@vercel/python",
       "config": {
         "maxLambdaSize": "15mb",
-        "pythonRuntime": "python3.9"
+        "pythonVersion": "3.11",
+        "command": "python manage.py migrate && python manage.py collectstatic --noinput"
       }
     },
     {
@@ -20,8 +21,23 @@
       "dest": "/frontend/static/$1"
     },
     {
+      "src": "/admin/(.*)",
+      "dest": "/school_management/wsgi.py"
+    },
+    {
       "src": "/(.*)",
       "dest": "/school_management/wsgi.py"
     }
-  ]
+  ],
+  "env": {
+    "PYTHONPATH": "/var/task:/var/task/school_management",
+    "DJANGO_SETTINGS_MODULE": "school_management.settings",
+    "PYTHONUNBUFFERED": "1",
+    "DISABLE_COLLECTSTATIC": "1"
+  },
+  "build": {
+    "env": {
+      "NODE_ENV": "production"
+    }
+  }
 }
