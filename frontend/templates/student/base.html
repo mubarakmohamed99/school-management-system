@@ -1,0 +1,48 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}{% if page_title %}{{ page_title }} | {% endif %}Student Portal{% endblock %}
+
+{% block sidebar %}
+<!-- Student Sidebar -->
+<div class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+    <div class="position-sticky pt-3">
+        <div class="text-center mb-4">
+            <div class="mb-3">
+                <i class="fas fa-user-graduate fa-3x text-primary"></i>
+            </div>
+            <h6 class="mb-1">{{ request.user.get_full_name }}</h6>
+            <small class="text-muted">{{ request.user.student_profile.get_class_display }}</small>
+        </div>
+        
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" 
+                   href="{% url 'student_dashboard' %}">
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'results' %}active{% endif %}" 
+                   href="{% url 'student_results' %}">
+                    <i class="fas fa-chart-line me-2"></i>
+                    My Results
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'announcements' %}active{% endif %}" 
+                   href="{% url 'announcements' %}">
+                    <i class="fas fa-bullhorn me-2"></i>
+                    Announcements
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'logout' %}">
+                    <i class="fas fa-sign-out-alt me-2"></i>
+                    Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'teacher/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Teacher Dashboard</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
+            <i class="fas fa-calendar-alt me-1"></i>
+            This week
+        </button>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Classes</h5>
+                <h2 class="display-4">{{ request.user.teacher_profile.classes_taught.count }}</h2>
+                <a href="#" class="text-white">View all <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Upcoming Exams</h5>
+                <h2 class="display-4">3</h2>
+                <a href="{% url 'teacher_submission_portal' %}" class="text-white">View all <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Pending Submissions</h5>
+                <h2 class="display-4">2</h2>
+                <a href="{% url 'teacher_submission_portal' %}" class="text-white">View all <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Upcoming Classes</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Mathematics - Class 9A</h6>
+                            <small>10:00 AM</small>
+                        </div>
+                        <p class="mb-1">Algebra: Quadratic Equations</p>
+                        <small>Room 205</small>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Physics - Class 10B</h6>
+                            <small>11:30 AM</small>
+                        </div>
+                        <p class="mb-1">Light: Reflection and Refraction</p>
+                        <small>Science Lab 2</small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Announcements</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Staff Meeting</h6>
+                            <small>2 days ago</small>
+                        </div>
+                        <p class="mb-1">Monthly staff meeting on Friday at 3 PM in the conference room.</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">Exam Schedule</h6>
+                            <small>5 days ago</small>
+                        </div>
+                        <p class="mb-1">Mid-term exam schedule has been published. Please check your email.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

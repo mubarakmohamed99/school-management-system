@@ -1,0 +1,33 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}{% if page_title %}{{ page_title }} | {% endif %}Teacher Portal{% endblock %}
+
+{% block sidebar %}
+<!-- Teacher Sidebar -->
+<div class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+    <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" 
+                   href="{% url 'teacher_dashboard' %}">
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'submissions' %}active{% endif %}" 
+                   href="{% url 'teacher_submission_portal' %}">
+                    <i class="fas fa-upload me-2"></i>
+                    Submission Portal
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'logout' %}">
+                    <i class="fas fa-sign-out-alt me-2"></i>
+                    Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

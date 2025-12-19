@@ -1,0 +1,329 @@
+{% extends 'frontend/base.html' %}
+
+{% block title %}{{ page_title }} - School Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse">
+            <div class="position-sticky pt-3">
+                <div class="text-center mb-4">
+                    <h4 class="text-white">School Management</h4>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active text-white" href="{% url 'dashboard' %}">
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    {% if user.user_type == 'student' %}
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="{% url 'student_dashboard' %}">
+                                <i class="fas fa-user-graduate me-2"></i>
+                                My Profile
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                My Schedule
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">
+                                <i class="fas fa-clipboard-check me-2"></i>
+                                Attendance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">
+                                <i class="fas fa-chart-line me-2"></i>
+                                Results
+                            </a>
+                        </li>
+                    {% elif user.user_type in 'teacher,staff' %}
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="{% url 'staff_dashboard' %}">
+                                <i class="fas fa-chalkboard-teacher me-2"></i>
+                                My Classes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">
+                                <i class="fas fa-calendar-plus me-2"></i>
+                                Attendance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">
+                                <i class="fas fa-tasks me-2"></i>
+                                Assignments
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="#">
+                                <i class="fas fa-file-upload me-2"></i>
+                                Submit Results
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if user.is_superuser %}
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'admin:index' %}" target="_blank">
+                            <i class="fas fa-cogs me-2"></i>
+                            Admin Panel
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item mt-3">
+                        <a class="nav-link text-white" href="{% url 'logout' %}">
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                            Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">{{ page_title }}</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <div class="btn-group me-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-calendar me-1"></i> {{ today|date:"F d, Y" }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard content -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <h4>Welcome, {{ user.get_full_name|default:user.email }}!</h4>
+                        <p class="mb-0">You are logged in as {{ user.get_user_type_display }}.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Quick Actions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                {% if user.user_type == 'student' %}
+                                    <div class="col-4 mb-3">
+                                        <a href="#" class="btn btn-outline-primary btn-lg p-4 w-100">
+                                            <i class="fas fa-calendar-day fa-2x mb-2"></i><br>
+                                            Today's Classes
+                                        </a>
+                                    </div>
+                                    <div class="col-4 mb-3">
+                                        <a href="#" class="btn btn-outline-success btn-lg p-4 w-100">
+                                            <i class="fas fa-book fa-2x mb-2"></i><br>
+                                            Study Materials
+                                        </a>
+                                    </div>
+                                    <div class="col-4 mb-3">
+                                        <a href="#" class="btn btn-outline-info btn-lg p-4 w-100">
+                                            <i class="fas fa-chart-pie fa-2x mb-2"></i><br>
+                                            My Progress
+                                        </a>
+                                    </div>
+                                {% elif user.user_type in 'teacher,staff' %}
+                                    <div class="col-4 mb-3">
+                                        <a href="#" class="btn btn-outline-primary btn-lg p-4 w-100">
+                                            <i class="fas fa-chalkboard-teacher fa-2x mb-2"></i><br>
+                                            My Classes
+                                        </a>
+                                    </div>
+                                    <div class="col-4 mb-3">
+                                        <a href="#" class="btn btn-outline-success btn-lg p-4 w-100">
+                                            <i class="fas fa-clipboard-list fa-2x mb-2"></i><br>
+                                            Take Attendance
+                                        </a>
+                                    </div>
+                                    <div class="col-4 mb-3">
+                                        <a href="#" class="btn btn-outline-info btn-lg p-4 w-100">
+                                            <i class="fas fa-tasks fa-2x mb-2"></i><br>
+                                            Assignments
+                                        </a>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Announcements</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="list-group list-group-flush">
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Welcome to the new school year!</h6>
+                                        <small class="text-muted">2 days ago</small>
+                                    </div>
+                                    <p class="mb-1">We are excited to welcome all students and staff to the new academic year.</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1">Parent-Teacher Meeting</h6>
+                                        <small class="text-muted">1 week ago</small>
+                                    </div>
+                                    <p class="mb-1">Scheduled for next Friday. Please check your email for the schedule.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        font-size: .875rem;
+        background-color: #f8f9fa;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 100;
+        padding: 48px 0 0;
+        box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    }
+
+    .sidebar-sticky {
+        position: relative;
+        top: 0;
+        height: calc(100vh - 48px);
+        padding-top: .5rem;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .sidebar .nav-link {
+        font-weight: 500;
+        color: #fff;
+        padding: 0.75rem 1rem;
+        margin: 0.25rem 1rem;
+        border-radius: 0.25rem;
+        transition: all 0.2s;
+    }
+
+    .sidebar .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .sidebar .nav-link i {
+        margin-right: 8px;
+        width: 20px;
+        text-align: center;
+    }
+
+    .main-content {
+        margin-left: 240px;
+        padding: 20px;
+    }
+
+    .card {
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+
+    .card-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.125);
+        font-weight: 600;
+    }
+
+    .btn-outline-primary {
+        color: #0d6efd;
+        border-color: #0d6efd;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #0d6efd;
+        color: white;
+    }
+
+    .btn-outline-success {
+        color: #198754;
+        border-color: #198754;
+    }
+
+    .btn-outline-success:hover {
+        background-color: #198754;
+        color: white;
+    }
+
+    .btn-outline-info {
+        color: #0dcaf0;
+        border-color: #0dcaf0;
+    }
+
+    .btn-outline-info:hover {
+        background-color: #0dcaf0;
+        color: white;
+    }
+
+    .list-group-item {
+        border-left: none;
+        border-right: none;
+        padding: 1rem 1.25rem;
+    }
+
+    .list-group-item:first-child {
+        border-top: none;
+    }
+
+    .list-group-item:last-child {
+        border-bottom: none;
+    }
+
+    .alert {
+        border-radius: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Enable tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl)
+    });
+
+    // Update the current year in the footer
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentYear = new Date().getFullYear();
+        const yearElements = document.querySelectorAll('.current-year');
+        yearElements.forEach(el => {
+            el.textContent = currentYear;
+        });
+    });
+</script>
+{% endblock %}

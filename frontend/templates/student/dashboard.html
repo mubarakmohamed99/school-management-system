@@ -1,0 +1,136 @@
+{% extends 'student/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Student Dashboard</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <div class="btn-group me-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary">Print</button>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Class</h5>
+                <h2 class="display-4">{{ request.user.student_profile.class_name }}</h2>
+                <p class="mb-0">Section: {{ request.user.student_profile.section|default:"N/A" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Attendance</h5>
+                <h2 class="display-4">92%</h2>
+                <p class="mb-0">Present: 46/50 days</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Overall Grade</h5>
+                <h2 class="display-4">A-</h2>
+                <p class="mb-0">GPA: 3.7/4.0</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Upcoming Exams</h5>
+            </div>
+            <div class="card-body">
+                {% if upcoming_exams %}
+                    <div class="list-group">
+                        {% for exam in upcoming_exams %}
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ exam.name }}</h6>
+                                <small class="text-muted">{{ exam.start_date|date:"M d" }} - {{ exam.end_date|date:"M d" }}</small>
+                            </div>
+                            <p class="mb-1">{{ exam.exam_type.name }}</p>
+                            <small class="text-muted">Click for details</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mb-0">
+                        No upcoming exams scheduled.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Results</h5>
+                <a href="{% url 'student_results' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_results %}
+                    <div class="list-group">
+                        {% for result in recent_results %}
+                        <a href="{% url 'result_detail' result.id %}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ result.exam.name }}</h6>
+                                <span class="badge bg-{% if result.grade in 'ABC' %}success{% elif result.grade in 'D' %}warning{% else %}danger{% endif %}">
+                                    {{ result.grade }}
+                                </span>
+                            </div>
+                            <p class="mb-1">Marks: {{ result.obtained_marks }}/{{ result.total_marks }} ({{ result.percentage }}%)</p>
+                            <small class="text-muted">Rank: {{ result.rank }} of {{ result.total_students }}</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mb-0">
+                        No results available yet.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Latest Announcements</h5>
+                <a href="{% url 'announcements' %}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_announcements %}
+                    <div class="list-group">
+                        {% for announcement in recent_announcements %}
+                        <a href="{% url 'view_announcement' announcement.id %}" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">{{ announcement.title }}</h6>
+                                <small class="text-muted">{{ announcement.created_at|timesince }} ago</small>
+                            </div>
+                            <p class="mb-1">{{ announcement.description|truncatewords:20 }}</p>
+                            <small class="text-muted">Posted by: {{ announcement.created_by.get_full_name }}</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mb-0">
+                        No announcements available.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
