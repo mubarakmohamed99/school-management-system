@@ -20,8 +20,16 @@
       "dest": "/frontend/static/$1"
     },
     {
+      "src": "/admin/(.*)",
+      "dest": "/school_management/wsgi.py"
+    },
+    {
       "src": "/(.*)",
       "dest": "/school_management/wsgi.py"
     }
-  ]
+  ],
+  "env": {
+    "PYTHONPATH": "/var/task:/var/task/school_management",
+    "DJANGO_SETTINGS_MODULE": "school_management.settings"
+  }
 }
